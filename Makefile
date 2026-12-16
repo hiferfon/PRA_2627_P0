@@ -1,29 +1,17 @@
-# Definición de variables
-CXX = g++
-CXXFLAGS = -Wall -std=c++11
+all: bin/robotic_arm
 
-# Regla principal por defecto
-all: main
+bin/robotic_arm: RoboticArm.o main.o
+	mkdir -p bin
+	g++ RoboticArm.o main.o -o bin/robotic_arm
 
-# Enlace del ejecutable a partir de los ficheros objeto
-main: main.o RoboticArm.o
-	$(CXX) $(CXXFLAGS) -o main main.o RoboticArm.o
-
-# Compilación de main.cpp
-main.o: main.cpp RoboticArm.h
-	$(CXX) $(CXXFLAGS) -c main.cpp
-
-# Compilación de RoboticArm.cpp
 RoboticArm.o: RoboticArm.cpp RoboticArm.h
-	$(CXX) $(CXXFLAGS) -c RoboticArm.cpp
+	g++ -c RoboticArm.cpp -o RoboticArm.o
 
-# Regla test: compila (si es necesario) y ejecuta el programa
+main.o: main.cpp RoboticArm.h
+	g++ -c main.cpp -o main.o
+
 test: all
-	./main
+	./bin/robotic_arm
 
-# Regla clean: limpia los ficheros objeto y el ejecutable generado
 clean:
-	rm -f *.o main
-
-# Declaración de reglas que no generan ficheros con su propio nombre
-.PHONY: all test clean
+	rm -rf *.o *.gch *.pch bin
