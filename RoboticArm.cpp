@@ -1,36 +1,34 @@
 #include "RoboticArm.h"
-RoboticArm::RoboticArm(){
-	x = 0.0;
-	y = 0.0;
-	z = 0.0;
-	objetoSujeto = false;
+
+RoboticArm::RoboticArm(double x, double y, double z)
+    : x(x), y(y), z(z), holding(false) {}
+
+double RoboticArm::getX() const {
+    return x;
 }
 
-double RoboticArm::get_x(){ return x;}
-
-double RoboticArm::get_y(){ return y;}
-
-double RoboticArm::get_z(){ return x:}
-
-bool RoboticArm::is_objeto(){ return objetoSujeto}
-
-bool RoboticArm::grab(){
-	if(objetoSujeto){
-		objetoSujeto = false;
-		return true;
-	}
-	return false;
+double RoboticArm::getY() const {
+    return y;
 }
 
-bool RoboticArm::release(){
-	if(objetoSujeto){
-		objetoSujeto = false;
-		return true;
-	}
-	return false;
+double RoboticArm::getZ() const {
+    return z;
 }
-void RoboticArm::move(double nuevo_x, double nuevo_y, double nuevo_z){
-	x = nuevo_x;
-	y = nuevo_y;
-	Z = nuevo_z;
+
+bool RoboticArm::isHolding() const {
+    return holding;
+}
+
+void RoboticArm::grab() {
+    holding = true;
+}
+
+void RoboticArm::release() {
+    holding = false;
+}
+
+void RoboticArm::move(double x, double y, double z) {
+    this->x = x;
+    this->y = y;
+    this->z = z;
 }

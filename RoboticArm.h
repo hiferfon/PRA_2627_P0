@@ -1,22 +1,24 @@
 #ifndef ROBOTICARM_H
 #define ROBOTICARM_H
 
-class RoboticArm{
-	private:
-		double x;
-		double y;
-		double z;
-		bool objetoSujeto;
+class RoboticArm {
+    private:
+        double x;
+        double y;
+        double z;
+        bool holding;
 
-	public:
-		RoboticArm();
-		double get_x(){ return x;}
-		double get_y(){ return y;}
-		double get_z(){ return z;}
-		bool is_objetoSujeto(){ return objetoSujeto;}
-		bool grab();
-		bool release();
-		void move(double nuevo_x, double nuevo_y, double nuevo_z);
+    public:
+        RoboticArm(double x = 0.0, double y = 0.0, double z = 0.0);
+
+        double getX() const;
+        double getY() const;
+        double getZ() const;
+        bool isHolding() const;
+
+        void grab();
+        void release();
+        void move(double x, double y, double z);
 };
-#endif
 
+#endif
